@@ -16,9 +16,13 @@ Including another URLconf
 """
 
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import include, path
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path("app/", include("app.urls")),
+    path("admin/", admin.site.urls),
+    path("", include("app.urls")),
 ]
+
+# Use Django's default error handlers (safe) or point to app views:
+handler404 = "django.views.defaults.page_not_found"
+handler500 = "django.views.defaults.server_error"

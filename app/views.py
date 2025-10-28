@@ -1,5 +1,6 @@
 from django.shortcuts import render
-from app.models import Product, Brand, Category
+
+from app.models import Brand, Category, Product
 
 
 def index(request):
@@ -14,3 +15,10 @@ def index(request):
     }
 
     return render(request, "app/index.html", context=context)
+
+
+def coming_soon(request):
+    """
+    Заглушка для разделов в разработке.
+    """
+    return render(request, "app/coming_soon.html", status=200)

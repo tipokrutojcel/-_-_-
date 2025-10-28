@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Раздел в разработке{% endblock %}
+
+{% block content %}
+<style>
+.coming { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:60px 16px; text-align:center; }
+.coming h1 { font-size:1.4rem; margin-bottom:8px; }
+.coming p { color:#555; margin-bottom:14px; }
+.btn-home { display:inline-block; padding:8px 12px; background:#007bff; color:#fff; border-radius:6px; text-decoration:none; }
+</style>
+
+<main class="site-content">
+  <section class="coming">
+    <h1>Упс — этот раздел ещё в разработке</h1>
+    <p>Приходите позже! Мы работаем над этой страницей.</p>
+    <a class="btn-home" href="{% url 'index' %}">На главную</a>
+  </section>
+</main>
+{% endblock %}

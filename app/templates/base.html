@@ -1,13 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{% block title %}{% endblock %}</title>
-  </head>
-  <body>
-    {% include "header.html" %}
-    <main>{% block content %}{% endblock %}</main>
-    {% include "footer.html" %}
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}My Site{% endblock %}</title>
+  <style>
+    /* Sticky footer base: обязательно html, body 100% и body как flex-контейнер */
+    html, body { height: 100%; margin: 0; padding: 0; }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    /* основная область, которая растягивается между header и footer */
+    main.site-content { flex: 1 0 auto; }
+  </style>
+</head>
+<body>
+  {% include "header.html" %}
+  <main class="site-content">
+    {% block content %}{% endblock %}
+  </main>
+  {% include "footer.html" %}
+</body>
 </html>

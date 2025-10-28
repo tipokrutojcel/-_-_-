@@ -1,0 +1,52 @@
+<footer class="site-footer" role="contentinfo" aria-label="Подвал сайта">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-left">
+        {% comment %} <a href="/"><img src="{% static 'img/logo-footer.png' %}" alt="Логотип" class="footer-logo"></a> {% endcomment %}
+        <p class="site-desc">&copy; {% now "Y" %} My Site</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="/">Главная</a>
+        <a href="{% url 'products' %}">Продукты</a>
+        <a href="{% url 'brands' %}">Бренды</a>
+        <a href="{% url 'contact' %}">Контакты</a>
+        <a href="{% url 'about' %}">О нас</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="repo">
+        <a href="https://github.com/HardM1nd/my_first_django_progect" target="_blank" rel="noopener noreferrer">
+          by Pavel Maslennikov
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+/* footer должен занимать место в потоке — не позиционируем его абсолют/fixed */
+.site-footer {
+  margin-top: auto;
+  flex-shrink: 0;
+  background: #f7f7f7;
+  color: #333;
+  padding: 18px 0;
+  font-size: 14px;
+}
+.site-footer .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.footer-logo { height: 36px; display: block; }
+.site-desc { margin: 6px 0 0; font-size: 13px; color: #666; }
+.footer-nav a { margin-left: 12px; color: inherit; text-decoration: none; opacity: .85; }
+.footer-nav a:hover { opacity: 1; text-decoration: underline; }
+.footer-bottom { margin-top: 12px; border-top: 1px solid #e9ecef; padding-top: 12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+.footer-bottom .repo a { color: #007bff; text-decoration: none; }
+.footer-bottom .repo a:hover { text-decoration: underline; }
+@media (max-width: 600px) {
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .footer-nav { margin-top: 8px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap:8px; }
+}
+</style>

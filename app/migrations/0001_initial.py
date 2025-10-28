@@ -63,9 +63,9 @@ class Migration(migrations.Migration):
                     ),
                 ),
                 ("name", models.CharField(max_length=255)),
-                ("desctiption", models.TextField(max_length=1000)),
+                ("description", models.TextField(max_length=1000)),
                 ("price", models.DecimalField(decimal_places=2, max_digits=9)),
-                ("image_irl", models.URLField()),
+                ("image_url", models.URLField()),
                 (
                     "brand",
                     models.ForeignKey(
