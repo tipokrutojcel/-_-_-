@@ -1,3 +1,4 @@
+{% load static %}
 <!doctype html>
 <html lang="ru">
 <head>
@@ -5,22 +6,64 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{% block title %}My Site{% endblock %}</title>
   <style>
-    /* Sticky footer base: обязательно html, body 100% и body как flex-контейнер */
-    html, body { height: 100%; margin: 0; padding: 0; }
-    body {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
+    /* Sticky footer layout */
+    html, body { height: 100%; margin: 0; }
+    body { display:flex; flex-direction:column; min-height:100vh; font-family: Arial, Helvetica, sans-serif; }
+    main.site-content { flex:1 0 auto; }
+
+    /* header layout: brand left, account actions right */
+    .site-header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-bottom:1px solid #e6e6e6; background:#fff; }
+    .brand { text-decoration:none; color:inherit; font-weight:700; font-size:1.1rem; }
+    .account-actions { display:flex; align-items:center; gap:8px; }
+    .account-actions a, .account-actions form button {
+      display:inline-block;
+      padding:8px 12px;
+      border-radius:6px;
+      text-decoration:none;
+      color:#fff;
+      background:#007bff;
+      font-size:0.9rem;
+      border:0;
+      cursor:pointer;
     }
-    /* основная область, которая растягивается между header и footer */
-    main.site-content { flex: 1 0 auto; }
+    .account-actions a.secondary, .account-actions form button.secondary { background:#6c757d; }
+    .account-greeting { color:#333; margin-right:6px; font-size:0.95rem; }
+    .account-form { display:inline; margin:0; padding:0; }
+    /* small adjustments for mobile */
+    @media (max-width:600px){
+      .site-header { flex-wrap:wrap; }
+    }
   </style>
 </head>
 <body>
-  {% include "header.html" %}
+  <header>
+    <div class="site-header">
+      <a class="brand" href="{% url 'index' %}">My Site</a>
+
+      <div class="account-actions">
+        {% if user.is_authenticated %}
+          <span class="account-greeting">Привет, {{ user.username }}</span>
+
+          {# Logout by POST (recommended). If you prefer GET, replace form with simple link to {% url 'logout' %} #}
+          <form method="post" action="{% url 'logout' %}" class="account-form" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="secondary">Выйти</button>
+          </form>
+
+          <a href="{% url 'index' %}" style="background:#17a2b8;">Профиль</a>
+        {% else %}
+          <a href="{% url 'register' %}">Регистрация</a>
+          <a href="{% url 'login' %}" class="secondary">Войти</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
   <main class="site-content">
     {% block content %}{% endblock %}
   </main>
+
   {% include "footer.html" %}
+  <!-- ...existing scripts ... -->
 </body>
 </html>

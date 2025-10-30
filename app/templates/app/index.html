@@ -3,17 +3,46 @@
 
 {% block content %}
 <style>
-/* Уменьшенные карточки одинакового размера; изображение полно и по центру */
+
+/* Центрирование и оформление */
+.page-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  max-width:1100px;
+  margin: 18px auto;
+  padding: 0 16px;
+}
+.page-title { margin:0; font-size:1.4rem; text-align:center; flex:1; }
+
+.auth-actions { display:flex; gap:8px; align-items:center; }
+.btn {
+  display:inline-block;
+  padding:8px 12px;
+  border-radius:6px;
+  text-decoration:none;
+  color:#fff;
+  background:#007bff;
+  font-size:0.9rem;
+}
+.btn.secondary { background:#6c757d; }
+.container-center { max-width:1100px; margin: 0 auto; padding: 0 16px; }
+
+/* Сетка карточек */
 .product-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 12px 16px;
+  margin: 12px auto;
+  justify-content: center;
   align-items: flex-start;
+  max-width: 1100px;
+  padding: 0 16px;
 }
 .product-card {
   width: 150px;
-  height: 220px;         /* фиксированная высота карточки */
+  height: 220px;
   flex: 0 0 150px;
   border-radius: 8px;
   overflow: hidden;
@@ -23,92 +52,63 @@
   flex-direction: column;
   transition: transform .12s ease, box-shadow .12s ease;
 }
-.product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
-}
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(0,0,0,0.12); }
 
-/* Блок изображения: фиксированная высота, центрирование содержимого */
+/* Плейсхолдер вместо изображения */
 .img-wrap {
   width: 100%;
-  height: 110px;        /* высота изображения внутри карточки */
+  height: 110px;
   flex: 0 0 110px;
-  background: #f2f2f2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  background: linear-gradient(135deg,#e9ecef,#f8fafc);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#555;
+  font-weight:600;
+  font-size:0.95rem;
+  text-align:center;
+  padding:8px;
+  box-sizing:border-box;
 }
 
-/* Картинка сохраняет пропорции, полностью видна и центрируется */
-.img-wrap img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  object-position: center center;
-  display: block;
-}
-
-/* Контент располагается под изображением и не пересекается с ней */
-.card-content {
-  padding: 8px;
-  color: #111;
-  font-size: 12px;
-  line-height: 1.1;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1 1 auto;
-  box-sizing: border-box;
-}
-.card-content h3 {
-  margin: 0;
-  font-size: 0.95rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+/* Контент под изображением */
+.card-content { padding: 8px; color: #111; font-size: 12px; line-height: 1.1; display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; box-sizing: border-box; }
+.card-content h3 { margin: 0; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card-details { font-size: 11px; color: #444; }
-.card-details .field-value { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100px; }
-.no-products { color: #666; }
+.no-products { color: #666; text-align:center; padding:24px 0; }
 </style>
 
-<h2 style="margin: 16px">Главная страница</h2>
+<div class="page-top">
+  <h2 class="page-title">Главная страница</h2>
+</div>
 
-<div class="product-grid">
-  {% for product in products %}
-    <article class="product-card" aria-label="{{ product.name }}">
-      <div class="img-wrap">
-        {% if product.image_url %}
-          <img src="{{ product.image_url }}" alt="{{ product.name }}">
-        {% comment %} {% else %}
-          <img src="{% static 'img/placeholder.png' %}" alt="placeholder"> {% endcomment %}
-        {% endif %}
-      </div>
-
-      <div class="card-content">
-        <h3 title="{{ product.name }}">{{ product.name }}</h3>
-
-        <div class="card-details">
-          {% if product.brand %}
-            <div class="detail-row"><strong>Бренд:</strong> <span class="field-value">{{ product.brand.name }}</span></div>
-            {% if product.brand.country %}
-              <div class="detail-row"><strong>Страна:</strong> <span class="field-value">{{ product.brand.country }}</span></div>
-            {% endif %}
+<div class="container-center">
+  <div class="product-grid">
+    {% for product in products %}
+      <article class="product-card" aria-label="{{ product.name }}">
+        <div class="img-wrap" aria-hidden="true">
+          {% if product.image_url %}
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" style="max-width:100%;max-height:100%;width:auto;height:auto;display:block;object-fit:contain;object-position:center;">
+          {% else %}
+            {{ product.name|default:"Нет изображения" }}
           {% endif %}
-
-          {% if product.category %}
-            <div class="detail-row"><strong>Категория:</strong> <span class="field-value">{{ product.category.name }}</span></div>
-          {% endif %}
-
-          <div class="detail-row"><strong>Цена:</strong> <span class="field-value">{% if product.price %}{{ product.price }}{% else %}—{% endif %}</span></div>
         </div>
-      </div>
-    </article>
-  {% empty %}
-    <p class="no-products">Продукты отсутствуют.</p>
-  {% endfor %}
+
+        <div class="card-content">
+          <h3 title="{{ product.name }}">{{ product.name }}</h3>
+          <div class="card-details">
+            {% if product.brand %}
+              <div><strong>Бренд:</strong> {{ product.brand.name }}</div>
+              {% if product.brand.country %}<div><strong>Страна:</strong> {{ product.brand.country }}</div>{% endif %}
+            {% endif %}
+            {% if product.category %}<div><strong>Категория:</strong> {{ product.category.name }}</div>{% endif %}
+            <div><strong>Цена:</strong> {% if product.price %}{{ product.price }}{% else %}—{% endif %}</div>
+          </div>
+        </div>
+      </article>
+    {% empty %}
+      <p class="no-products">Продукты отсутствуют.</p>
+    {% endfor %}
+  </div>
 </div>
 {% endblock %}

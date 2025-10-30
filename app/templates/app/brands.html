@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Бренды{% endblock %}
+{% block content %}
+<style>
+.page-card { max-width:900px; margin:28px auto; padding:20px; background:#fff; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.04); }
+.brand-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:12px; }
+.brand-item { padding:12px; border:1px solid #eef0f3; border-radius:6px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.brand-meta { color:#666; font-size:0.95rem; }
+</style>
+
+<main class="site-content">
+  <div class="page-card">
+    <h1>Бренды</h1>
+    {% if brands %}
+      <ul class="brand-list">
+        {% for brand in brands %}
+          <li class="brand-item">
+            <div>
+              <strong>{{ brand.name }}</strong>
+              {% if brand.description %}<div class="brand-meta">{{ brand.description }}</div>{% endif %}
+            </div>
+            <div class="brand-meta">{% if brand.country %}{{ brand.country }}{% endif %}</div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>Брендов пока нет.</p>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

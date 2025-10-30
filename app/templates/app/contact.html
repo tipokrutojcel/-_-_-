@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Контакты{% endblock %}
+{% block content %}
+<style>
+.page-card { max-width:900px; margin:28px auto; padding:20px; background:#fff; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.04); }
+.contact-grid { display:flex; gap:20px; flex-wrap:wrap; }
+.contact-item { flex:1 1 240px; min-width:220px; }
+.contact-item h3 { margin-top:0; }
+</style>
+
+<main class="site-content">
+  <div class="page-card">
+    <h1>Контакты</h1>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <h3>Почта</h3>
+        <p><a href="mailto:info@example.com">info@example.com</a></p>
+      </div>
+      <div class="contact-item">
+        <h3>Телефон</h3>
+        <p>+7 (000) 000-00-00</p>
+      </div>
+      <div class="contact-item">
+        <h3>Адрес</h3>
+        <p>Город, Улица, Дом</p>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<style>
+.auth-card{max-width:420px;margin:36px auto;padding:20px;border-radius:8px;background:#fff;border:1px solid #eee}
+.form-row{margin-bottom:12px}.input{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px}
+.btn-primary{padding:10px 14px;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer}
+.form-error{color:#b91c1c;margin-bottom:10px}
+</style>
+
+<main class="site-content">
+  <div class="auth-card">
+    <h1>Вход</h1>
+    <form method="post" action="{% url 'login' %}">
+      {% csrf_token %}
+
+      {% with ph="Имя пользователя" %}
+        <label for="{{ form.username.id_for_label }}">Имя пользователя</label>
+        {{ form.username.as_widget }}
+      {% endwith %}
+    <br>
+      {% with ph="Пароль" %}
+        <label for="{{ form.password.id_for_label }}">Пароль</label>
+        {{ form.password.as_widget }}
+      {% endwith %}
+
+      <input type="hidden" name="next" value="{{ next }}">
+      <div style="margin-top:8px;">
+        <button type="submit" class="btn-primary">Войти</button>
+      </div>
+    </form>
+  </div>
+</main>
+{% endblock %}
