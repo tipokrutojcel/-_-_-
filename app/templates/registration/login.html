@@ -3,10 +3,10 @@
 
 {% block content %}
 <style>
-.auth-card{max-width:420px;margin:36px auto;padding:20px;border-radius:8px;background:#fff;border:1px solid #eee}
-.form-row{margin-bottom:12px}.input{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px}
-.btn-primary{padding:10px 14px;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer}
-.form-error{color:#b91c1c;margin-bottom:10px}
+.auth-card{max-width:630px;margin:54px auto;padding:30px;border-radius:12px;background:#fff;border:1.5px solid #eee}
+.form-row{margin-bottom:18px}.input{width:100%;padding:15px;border:1.5px solid #ddd;border-radius:9px}
+.btn-primary{padding:15px 21px;background:#2563eb;color:#fff;border:none;border-radius:6px;cursor:pointer}
+.form-error{color:#b91c1c;margin-bottom:15px}
 </style>
 
 <main class="site-content">
@@ -26,7 +26,7 @@
       {% endwith %}
 
       <input type="hidden" name="next" value="{{ next }}">
-      <div style="margin-top:8px;">
+      <div style="margin-top:12px;">
         <button type="submit" class="btn-primary">Войти</button>
       </div>
     </form>
