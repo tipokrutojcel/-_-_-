@@ -1,6 +1,6 @@
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.forms import UserCreationForm
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 
 from .models import Brand, Category, Product
@@ -60,3 +60,16 @@ def register(request):
     else:
         form = UserCreationForm()
     return render(request, "registration/register.html", {"form": form})
+
+
+def product_detail(request, product_id):
+    product = get_object_or_404(Product, pk=product_id)
+    return render(request, "app/product_detail.html", {"product": product})
+
+
+def terms(request):
+    return render(request, "app/terms.html")
+
+
+def privacy(request):
+    return render(request, "app/privacy.html")

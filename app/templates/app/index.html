@@ -86,25 +86,27 @@
   <div class="product-grid">
     {% for product in products %}
       <article class="product-card" aria-label="{{ product.name }}">
-        <div class="img-wrap" aria-hidden="true">
-          {% if product.image_url %}
-            <img src="{{ product.image_url }}" alt="{{ product.name }}" style="max-width:100%;max-height:100%;width:auto;height:auto;display:block;object-fit:contain;object-position:center;">
-          {% else %}
-            {{ product.name|default:"Нет изображения" }}
-          {% endif %}
-        </div>
-
-        <div class="card-content">
-          <h3 title="{{ product.name }}">{{ product.name }}</h3>
-          <div class="card-details">
-            {% if product.brand %}
-              <div><strong>Бренд:</strong> {{ product.brand.name }}</div>
-              {% if product.brand.country %}<div><strong>Страна:</strong> {{ product.brand.country }}</div>{% endif %}
+        <a href="{% url 'product_detail' product.id %}" style="text-decoration:none;color:inherit;">
+          <div class="img-wrap" aria-hidden="true">
+            {% if product.image_url %}
+              <img src="{{ product.image_url }}" alt="{{ product.name }}" style="max-width:100%;max-height:100%;width:auto;height:auto;display:block;object-fit:contain;object-position:center;">
+            {% else %}
+              {{ product.name|default:"Нет изображения" }}
             {% endif %}
-            {% if product.category %}<div><strong>Категория:</strong> {{ product.category.name }}</div>{% endif %}
-            <div><strong>Цена:</strong> {% if product.price %}{{ product.price }}{% else %}—{% endif %}</div>
           </div>
-        </div>
+
+          <div class="card-content">
+            <h3 title="{{ product.name }}">{{ product.name }}</h3>
+            <div class="card-details">
+              {% if product.brand %}
+                <div><strong>Бренд:</strong> {{ product.brand.name }}</div>
+                {% if product.brand.country %}<div><strong>Страна:</strong> {{ product.brand.country }}</div>{% endif %}
+              {% endif %}
+              {% if product.category %}<div><strong>Категория:</strong> {{ product.category.name }}</div>{% endif %}
+              <div><strong>Цена:</strong> {% if product.price %}{{ product.price }}{% else %}—{% endif %}</div>
+            </div>
+          </div>
+        </a>
       </article>
     {% empty %}
       <p class="no-products">Продукты отсутствуют.</p>

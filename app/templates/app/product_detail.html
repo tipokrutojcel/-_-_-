@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="container-center" style="max-width:800px;margin:20px auto;padding:16px;">
+  <h2>{{ product.name }}</h2>
+
+  {% if product.image_url %}
+    <img src="{{ product.image_url }}" alt="{{ product.name }}" style="max-width:300px;display:block;margin:12px 0;">
+  {% endif %}
+
+  <ul style="list-style:none;padding:0;font-size:1rem;">
+    {% if product.brand %}
+      <li><strong>Бренд:</strong> {{ product.brand.name }}</li>
+      {% if product.brand.country %}<li><strong>Страна:</strong> {{ product.brand.country }}</li>{% endif %}
+    {% endif %}
+    {% if product.category %}<li><strong>Категория:</strong> {{ product.category.name }}</li>{% endif %}
+    {% if product.price %}<li><strong>Цена:</strong> {{ product.price }}</li>{% endif %}
+    {% if product.description %}<li><strong>Описание:</strong> {{ product.description }}</li>{% endif %}
+  </ul>
+
+  <a href="{% url 'index' %}" class="btn secondary">← Назад</a>
+</div>
+{% endblock %}

@@ -42,7 +42,7 @@
 
       <div class="account-actions">
         {% if user.is_authenticated %}
-          <span class="account-greeting">Привет, {{ user.username }}</span>
+          <span class="account-greeting">{{ user.username }}</span>
 
           {# Logout by POST (recommended). If you prefer GET, replace form with simple link to {% url 'logout' %} #}
           <form method="post" action="{% url 'logout' %}" class="account-form" style="display:inline;">
@@ -64,6 +64,5 @@
   </main>
 
   {% include "footer.html" %}
-  <!-- ...existing scripts ... -->
 </body>
 </html>
